@@ -1,6 +1,9 @@
 # Guide to using the hardware PTP support in the Raspberry Pi CM4 and CM5
 
-The Raspberry Pi Compute Module 4 (CM4) and Compute Module 5 (CM5) have hardware support for the Precision Time Protocol (PTP). This repository was a guide to how to use this to provide an accurate source of time within your local network. Based on my experience with the approach in this repository, I developed [SatPulse](https://satpulse.net), which provides a much better solution. This guide accordingly now links mainly to pages on the SatPulse web site. 
+The Raspberry Pi Compute Module 4 (CM4) and Compute Module 5 (CM5) have hardware support for the Precision Time Protocol (PTP). This repository was a guide to how to use this to provide an accurate source of time within your local network. Based on my experience with the approach in this repository, I developed [SatPulse](https://satpulse.net), which provides a much better solution. This guide accordingly now links mainly to pages on the SatPulse web site.
+
+[!NOTE]
+**New (November 2026):** I wrote a [blog post](https://satpulse.net/2026/11/29/limitations-in-the-ptp-support-on-the-raspberry-pi-cm4-cm5.html) listing all the problems in the PTP support on the CM4/CM5 and how to work around them.
 
 Although the CM4/CM5 do not have an Ethernet jack, they do have an Ethernet PHY, meaning that Ethernet functionality requires only wiring up a jack. The PHY is the Broadcom [BCM54210PE](https://www.broadcom.com/products/ethernet-connectivity/phy-and-poe/copper/gigabit/bcm54210), which has support for PTP. Linux kernel support for this was added in 2022, as discussed in https://github.com/raspberrypi/linux/issues/4151. This support has now been merged into the mainline Linux kernel.
 
@@ -34,6 +37,7 @@ This guide described [setting up a time server using LinuxPTP's ts2phc program](
 * [how to set up a combined PTP/NTP client on a CM4/CM5](ptp-client.md)
 * [how to use the PTP client on Windows 10/11 with a CM4/CM5-based PTP server](https://satpulse.net/howtos/ptp-windows.html)
 * [how to measure time synchronization](https://satpulse.net/howtos/measure.html)
+* [reversed-engineered documentation](https://github.com/jclark/bcm54210pe-ptp-re) on the hardware
 
 ## Results
 
@@ -50,6 +54,9 @@ This shows the results from using a TAPR TICC in interval mode with two CM4 PTP 
 ## References
 
 Fedora has great [docs](https://docs.fedoraproject.org/en-US/fedora/latest/system-administrators-guide/servers/Configuring_PTP_Using_ptp4l/) for PTP, although some details are different for Raspberry Pi OS, which is Debian-based.
+
+
+
 
 
 
